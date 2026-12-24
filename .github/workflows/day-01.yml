@@ -24,6 +24,7 @@ jobs:
           export GREETING=hello
           cd /tmp
           echo "Greeting: [$GREETING], folder: $PWD"
+          echo "GREETING=hello" >> "$GITHUB_ENV"
       - name: Check what survived
         run: |
           echo "Greeting: [$GREETING], folder: $PWD"
