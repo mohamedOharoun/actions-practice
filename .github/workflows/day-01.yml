@@ -13,3 +13,8 @@ jobs:
           echo "Process number: $$"
           pwd
           ls -A
+      - uses: actions/checkout@v7
+      - name: Look after checkout
+        run: |
+          echo "Process number: $$"
+          ls -A
