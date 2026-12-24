@@ -1,0 +1,16 @@
+name: Day 2
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Expression in the script
+        run: echo "${{ github.event.head_commit.message }}"
+      - name: Expression in env
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: echo "$MESSAGE"
