@@ -18,3 +18,13 @@ jobs:
         run: |
           echo "Process number: $$"
           ls -A
+      - name: Change three things
+        run: |
+          echo "I am on the disk" > note.txt
+          export GREETING=hello
+          cd /tmp
+          echo "Greeting: [$GREETING], folder: $PWD"
+      - name: Check what survived
+        run: |
+          echo "Greeting: [$GREETING], folder: $PWD"
+          cat note.txt
