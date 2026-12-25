@@ -8,9 +8,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Expression in the script
-        run: echo "${{ github.event.head_commit.message }}"
-      - name: Expression in env
+      - uses: actions/checkout@v7
+      - name: Choose a version
+        id: pick
+        run: |
+          echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "Same step: [${{ steps.pick.outputs.version }}]"
+      - name: Build the program
         env:
-          MESSAGE: ${{ github.event.head_commit.message }}
-        run: echo "$MESSAGE"
+          VERSION: ${{ steps.pick.outputs.version }}
+        run: |
+          mkdir dist
+          sed "s/@VERSION@/$VERSION/" hello.sh > dist/hello.sh
+          bash dist/hello.sh
