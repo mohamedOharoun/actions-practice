@@ -22,14 +22,26 @@ jobs:
           mkdir dist
           sed "s/@VERSION@/$VERSION/" hello.sh > dist/hello.sh
           bash dist/hello.sh
+    - uses: actions/upload-artifact@v7
+      with:
+        name: program
+        path: dist/hello.sh
+        if-no-files-found: error
+
 
   test:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Look around
+      - uses: actions/download-artifact@v8
+        with:
+          name: program
+      - name: Test the program
         env:
           VERSION: ${{ needs.build.outputs.version }}
         run: |
-          echo "I should test version $VERSION"
-          ls -A
+          ls -l
+          bash hello.sh > result.txt
+          cat result.txt
+          grep -F "version $VERSION" result.txt
+
