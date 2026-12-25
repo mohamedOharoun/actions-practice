@@ -23,13 +23,13 @@ jobs:
           sed "s/@VERSION@/$VERSION/" hello.sh > dist/hello.sh
           bash dist/hello.sh
 
-test:
-  needs: build
-  runs-on: ubuntu-latest
-  steps:
-   - name: Look around
-     env:
-      VERSION: ${{ needs.build.outputs.version }}
-     run: |
-       echo "I should test version $VERSION"
-       ls -A
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look around
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          echo "I should test version $VERSION"
+          ls -A
