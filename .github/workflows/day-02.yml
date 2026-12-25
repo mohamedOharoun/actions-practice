@@ -22,11 +22,11 @@ jobs:
           mkdir dist
           sed "s/@VERSION@/$VERSION/" hello.sh > dist/hello.sh
           bash dist/hello.sh
-    - uses: actions/upload-artifact@v7
-      with:
-        name: program
-        path: dist/hello.sh
-        if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: program
+          path: dist/hello.sh
+          if-no-files-found: error
 
 
   test:
