@@ -13,7 +13,8 @@ jobs:
         id: pick
         run: |
           echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
-          echo "Same step: [${{ steps.pick.outputs.version }}]"
+          outputs:
+            version: ${{ steps.pick.outputs.version }}
       - name: Build the program
         env:
           VERSION: ${{ steps.pick.outputs.version }}
@@ -21,3 +22,14 @@ jobs:
           mkdir dist
           sed "s/@VERSION@/$VERSION/" hello.sh > dist/hello.sh
           bash dist/hello.sh
+
+test:
+  needs: build
+  runs-on: ubuntu-latest
+  steps:
+   - name: Look around
+     env:
+      VERSION: ${{ needs.build.outputs.version }}
+     run: |
+       echo "I should test version $VERSION"
+       ls -A
