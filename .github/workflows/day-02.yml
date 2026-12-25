@@ -13,8 +13,8 @@ jobs:
         id: pick
         run: |
           echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
-          outputs:
-            version: ${{ steps.pick.outputs.version }}
+        outputs:
+          version: ${{ steps.pick.outputs.version }}
       - name: Build the program
         env:
           VERSION: ${{ steps.pick.outputs.version }}
