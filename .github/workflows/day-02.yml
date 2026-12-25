@@ -51,4 +51,4 @@ jobs:
     if: github.ref_name == 'main'
     runs-on: ubuntu-latest
     steps:
-      - run: "A real project would publish the program here"
+      - run: echo "A real project would publish the program here"
