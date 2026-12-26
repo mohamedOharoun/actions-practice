@@ -1,0 +1,16 @@
+{
+    "name": "course/shop",
+    "description": "A tiny shop, used in the labs of the GitHub Actions course",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4.1",
+        "php-amqplib/php-amqplib": "^3.8"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.5"
+    },
+    "autoload": {
+        "psr-4": { "Shop\\": "src/" }
+    }
+}
