@@ -9,5 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Install the libraries
+        run: composer install
       - name: Run the unit tests
         run: vendor/bin/phpunit --test unit
