@@ -24,3 +24,5 @@ jobs:
         run: composer install
       - name: Run the unit tests
         run: vendor/bin/phpunit --testsuite unit
+      - name: Test with RabbitMQ
+        run: vendor/bin/phpunit --testsuite integration
